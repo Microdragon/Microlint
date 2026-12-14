@@ -7,5 +7,12 @@
         "--",
         "--all-targets",
         "--message-format=json"
+    ],
+    "cSpell.words": [
+        "clippy",
+        "dylint",
+        "Microdragon",
+        "Microlint",
+        "rustc"
     ]
 }

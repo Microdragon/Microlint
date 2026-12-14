@@ -6,6 +6,7 @@ static BAR: u64 = 15;
 #[unsafe(link_section = ".init.data")]
 static OWO: usize = 100;
 
+#[allow(unused_variables)]
 fn main() {
     let x = FOO + 10 * FOO.trailing_zeros();
 

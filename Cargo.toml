@@ -1,54 +1,34 @@
-[workspace]
-resolver = "3"
-members = ["lint/*"]
-
-[workspace.package]
-version = "0.0.0"
-authors = ["rain336 <rain@microdragon.rs>"]
-edition = "2021"
-license = "MPL-2.0"
-publish = false
-
-[workspace.dependencies]
-clippy_utils = { git = "https://github.com/rust-lang/rust-clippy", rev = "7bb54d91be1af212faaa078786c1d2271a67d4f9" }
-dylint_linting = "4.1.0"
-dylint_testing = "4.1.0"
-
-[workspace.lints.clippy]
-nursery = { level = "warn", priority = -1 }
-pedantic = { level = "warn", priority = -1 }
-option-if-let-else = "allow"
-struct-field-names = "allow"
-
-[workspace.lints.rust.unexpected_cfgs]
-level = "deny"
-check-cfg = ["cfg(dylint_lib, values(any()))"]
-
-[workspace.metadata.dylint]
-libraries = [{ path = "." }]
-
 [package]
 name = "microlint"
-version.workspace = true
-authors.workspace = true
+version = "0.0.0"
+authors = ["rain336 <rain@microdragon.rs>"]
 description = "Linting for the microdragon kernel"
-edition.workspace = true
+edition = "2024"
 homepage = "https://microdragon.rs/"
-license.workspace = true
+license = "MPL-2.0"
 repository = "https://github.com/microdragon/microdragon"
-publish.workspace = true
-
-[package.metadata.rust-analyzer]
-rustc_private = true
+publish = false
 
 [lib]
 crate-type = ["cdylib"]
 
 [dependencies]
-calling_init_from_non_init = { path = "lint/calling_init_from_non_init", features = [
-    "rlib",
-] }
-accessing_init_from_non_init = { path = "lint/accessing_init_from_non_init", features = [
-    "rlib",
-] }
-dylint_linting = { workspace = true }
+clippy_utils = { git = "https://github.com/rust-lang/rust-clippy", rev = "2cb133510de0d30dd5cd92079e485cb56e73bde9" }
+dylint_linting = "6.6.0"
+
+[dev-dependencies]
+dylint_testing = "6.6.0"
+
+[lints.clippy]
+nursery = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+
+[lints.rust.unexpected_cfgs]
+level = "deny"
+check-cfg = ["cfg(dylint_lib, values(any()))"]
+
+[package.metadata.rust-analyzer]
+rustc_private = true
+
+[workspace.metadata.dylint]
+libraries = [{ path = "." }]
